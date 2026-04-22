@@ -5,8 +5,11 @@ from faker.generator import random
 from playwright.sync_api import expect
 
 
+@allure.feature("Hybrid: Users")
+@allure.story("Profile Settings")
 class TestUserFlow:
 
+    @allure.title("Change user info")
     @pytest.mark.parametrize("username, email, password, bio, image", [
         ("NewUser", f"new_{random.randint(1, 99)}@mail.com", "new_pass12345", "New bio", "https://dicebear.com")])
     def test_user_info_changes(self, auth_user, main_page, settings_page, conduit_api, login_page,
@@ -36,6 +39,7 @@ class TestUserFlow:
             assert response.json()["user"]["email"] == email
             assert response.json()["user"]["bio"] == bio
 
+    @allure.title("Logout via UI")
     def test_logout(self, auth_user, conduit_api, settings_page, main_page):
         with allure.step("Logout from Setting page"):
             settings_page.visit(f"/settings")

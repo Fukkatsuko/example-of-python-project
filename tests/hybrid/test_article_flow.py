@@ -4,9 +4,11 @@ import pytest
 from playwright.sync_api import expect
 
 
+@allure.feature("Hybrid: Articles")
+@allure.story("Article flow")
 class TestArticleFlow:
 
-    @allure.title("Article flow")
+    @allure.title("Article life cycle")
     @pytest.mark.parametrize("title, description, body, tags", [
         ("New title", "New description", "New text", ["new"])
     ])
@@ -68,6 +70,7 @@ class TestArticleFlow:
             response = conduit_api.get_article(slug_new)
             assert response.status_code == 404
 
+    @allure.title("Liking article")
     def test_liking_article(self, auth_user, article_page, main_page):
         main_page.visit("/")
 

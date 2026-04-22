@@ -4,8 +4,11 @@ from playwright.sync_api import expect
 from utils.generators import generate_second_source_article_data
 
 
+@allure.feature("Hybrid: Social interaction")
+@allure.story("Article flow")
 class TestSocialNEmptyStates:
 
+    @allure.title("Leave a comment and count them")
     def test_comment_counter(self, auth_user, api_article, article_page, conduit_api):
         slug = api_article["slug"]
 
@@ -28,6 +31,7 @@ class TestSocialNEmptyStates:
             assert comments_list[0]["body"] == comment_text
             assert len(comments_list) == comment_count + 1
 
+    @allure.title("Checking for an empty article list")
     def test_empty_article_list_main_page(self, auth_user, conduit_api, main_page):
         unique_tag = f"tag_{random.randint(1000, 9999)}"
         data = generate_second_source_article_data()

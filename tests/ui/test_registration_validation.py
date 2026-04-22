@@ -4,7 +4,7 @@ import re
 from playwright.sync_api import expect
 
 
-@allure.feature("Conduit UI: Registration Page")
+@allure.feature("UI: Registration Page")
 @allure.story("Validation of the Registration form")
 class TestRegistrationValidation:
 

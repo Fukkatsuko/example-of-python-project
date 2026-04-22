@@ -2,7 +2,7 @@ import allure
 import pytest
 
 
-@allure.feature("Conduit UI: Login Page")
+@allure.feature("UI: Login Page")
 @allure.story("Validation the login form")
 class TestLoginValidation:
 
